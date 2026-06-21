@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="맞춤형 숙소 검색 및 예약 서비스 프로토타입 - StayFit">
+    <title>StayFit - 맞춤형 숙소 검색 및 예약</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Glassmorphic Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" id="logo-btn">
+                <i class="fa-solid fa-plane-departure"></i>
+                StayFit
+            </a>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" id="tab-search" data-target="search-view">
+                    <i class="fa-solid fa-magnifying-glass"></i> 숙소 검색
+                </button>
+                <button class="nav-tab" id="tab-bookings" data-target="bookings-view">
+                    <i class="fa-solid fa-calendar-check"></i> 내 예약 내역
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main View Contents -->
+    <main>
+        <!-- 1. Search & List View -->
+        <section id="search-view" class="view-panel">
+            <!-- Hero Banner -->
+            <div class="hero-section">
+                <div class="container">
+                    <h1 class="hero-title">내 마음에 딱 맞는 숙소를 찾아보세요</h1>
+                    <p class="hero-subtitle">전국의 럭셔리 호텔, 감성 한옥 스테이, 아늑한 포레스트 캐빈까지 한곳에</p>
+                </div>
+            </div>
+
+            <!-- Search Dashboard Area -->
+            <div class="container">
+                <div class="search-dashboard">
+                    <form id="search-form" onsubmit="event.preventDefault();">
+                        <div class="search-grid">
+                            <!-- Destination Input -->
+                            <div class="search-field">
+                                <label for="destination">목적지</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <input type="text" id="destination" placeholder="어디로 떠나시나요?" autocomplete="off">
+                                </div>
+                                <!-- Suggestion Box -->
+                                <div class="dest-suggestions" id="dest-suggestions">
+                                    <div class="suggestion-item" data-value="제주도">
+                                        <i class="fa-solid fa-location-dot"></i> <span>제주도 (Jeju)</span>
+                                    </div>
+                                    <div class="suggestion-item" data-value="서울특별시">
+                                        <i class="fa-solid fa-location-dot"></i> <span>서울특별시 (Seoul)</span>
+                                    </div>
+                                    <div class="suggestion-item" data-value="부산광역시">
+                                        <i class="fa-solid fa-location-dot"></i> <span>부산광역시 (Busan)</span>
+                                    </div>
+                                    <div class="suggestion-item" data-value="강원도">
+                                        <i class="fa-solid fa-location-dot"></i> <span>강원도 (Gangwon)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Check-In Date -->
+                            <div class="search-field">
+                                <label for="checkin">체크인</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    <input type="date" id="checkin">
+                                </div>
+                            </div>
+
+                            <!-- Check-Out Date -->
+                            <div class="search-field">
+                                <label for="checkout">체크아웃</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-calendar-xmark"></i>
+                                    <input type="date" id="checkout">
+                                </div>
+                            </div>
+
+                            <!-- Guest / Room Setup -->
+                            <div class="search-field">
+                                <label for="guest-setup">인원 및 객실</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-users"></i>
+                                    <input type="text" id="guest-setup" placeholder="성인 2, 객실 1" readonly>
+                                </div>
+                                <!-- Guest Counter Dropdown -->
+                                <div class="guest-dropdown" id="guest-dropdown">
+                                    <!-- Adults -->
+                                    <div class="guest-counter-row">
+                                        <div class="counter-label">
+                                            <span>성인</span>
+                                            <span>만 13세 이상</span>
+                                        </div>
+                                        <div class="counter-actions">
+                                            <button type="button" class="btn-counter" id="adult-dec" disabled>-</button>
+                                            <span class="counter-value" id="adult-val">2</span>
+                                            <button type="button" class="btn-counter" id="adult-inc">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Children -->
+                                    <div class="guest-counter-row">
+                                        <div class="counter-label">
+                                            <span>아동</span>
+                                            <span>만 12세 이하</span>
+                                        </div>
+                                        <div class="counter-actions">
+                                            <button type="button" class="btn-counter" id="child-dec" disabled>-</button>
+                                            <span class="counter-value" id="child-val">0</span>
+                                            <button type="button" class="btn-counter" id="child-inc">+</button>
+                                        </div>
+                                    </div>
+                                    <!-- Rooms -->
+                                    <div class="guest-counter-row">
+                                        <div class="counter-label">
+                                            <span>객실 수</span>
+                                            <span>필요한 방 개수</span>
+                                        </div>
+                                        <div class="counter-actions">
+                                            <button type="button" class="btn-counter" id="room-dec" disabled>-</button>
+                                            <span class="counter-value" id="room-val">1</span>
+                                            <button type="button" class="btn-counter" id="room-inc">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filters & Submit Action -->
+                        <div class="filter-container">
+                            <div class="filter-group">
+                                <span class="filter-title"><i class="fa-solid fa-sliders"></i> 상세 필터</span>
+                                
+                                <!-- Star Ratings Filter -->
+                                <div class="star-filters" id="star-filters">
+                                    <button type="button" class="star-btn" data-stars="3">★ 3성</button>
+                                    <button type="button" class="star-btn" data-stars="4">★ 4성</button>
+                                    <button type="button" class="star-btn active" data-stars="5">★ 5성</button>
+                                </div>
+
+                                <!-- Price Range Slider -->
+                                <div class="price-slider-group">
+                                    <span class="filter-title">최대 1박 요금:</span>
+                                    <input type="range" id="price-range" min="100000" max="800000" step="50000" value="500000">
+                                    <span class="price-value-label" id="price-value">500,000원</span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-search" id="btn-search-submit">
+                                <i class="fa-solid fa-magnifying-glass"></i> 검색하기
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Accommodation List Grid -->
+            <div class="container list-section">
+                <div class="section-header">
+                    <div class="section-info">
+                        <h2>추천 맞춤 숙소</h2>
+                        <p id="search-result-count">실시간 예약 가능한 숙소를 확인하세요</p>
+                    </div>
+                </div>
+
+                <!-- Hotel Grid Container -->
+                <div class="hotel-grid" id="hotel-grid-container">
+                    <!-- Dynamic rendering in app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Reservation Management View -->
+        <section id="bookings-view" class="view-panel" style="display: none;">
+            <div class="container bookings-section">
+                <div class="section-header">
+                    <div class="section-info">
+                        <h2>내 예약 내역</h2>
+                        <p>고객님께서 확정하신 실시간 예약 목록입니다.</p>
+                    </div>
+                </div>
+
+                <!-- Bookings List Container -->
+                <div class="bookings-grid" id="bookings-list-container">
+                    <!-- Dynamic rendering of local storage items in app.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">StayFit</div>
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">고객센터</a>
+            </div>
+            <p>&copy; 2026 StayFit Prototype. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- HOTEL DETAIL MODAL -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="btn-close-detail"><i class="fa-solid fa-xmark"></i></button>
+            <div class="detail-modal-body" id="detail-modal-body">
+                <!-- Dynamic content inside app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING FORM MODAL -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content booking-modal-content">
+            <button class="modal-close" id="btn-close-booking"><i class="fa-solid fa-xmark"></i></button>
+            <div class="booking-modal-body" id="booking-modal-body">
+                <!-- Dynamic content inside app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
